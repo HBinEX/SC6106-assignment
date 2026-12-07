@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}User Log{% endblock %}
+{% block body %}
+<main class="container">
+    <h2>User Log</h2>
+    {% if rows %}
+    <table>
+        <thead>
+            <tr><th>Name</th><th>Signed in</th></tr>
+        </thead>
+        <tbody>
+            {% for name, timestamp in rows %}
+            <tr><td>{{ name }}</td><td>{{ timestamp }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="notice">No sign-ins recorded yet.</p>
+    {% endif %}
+    <a class="button secondary" href="{{ url_for('main') }}">Main</a>
+</main>
+{% endblock %}

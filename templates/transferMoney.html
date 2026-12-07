@@ -1,0 +1,41 @@
+{% extends "contract.html" %}
+{% block title %}Transfer Money{% endblock %}
+{% block controls %}
+<label for="payer">Payer address</label>
+<input type="text" id="payer" placeholder="0x…">
+<label for="payee">Payee address</label>
+<input type="text" id="payee" placeholder="0x…">
+<label for="amount">Amount</label>
+<input type="text" id="amount" inputmode="numeric" placeholder="100">
+<button type="button" id="transfer">Transfer</button>
+<button type="button" id="view" class="secondary">View Last Transaction</button>
+<dl>
+    <dt>Payer</dt><dd id="view-payer">—</dd>
+    <dt>Payee</dt><dd id="view-payee">—</dd>
+    <dt>Amount</dt><dd id="view-amount">—</dd>
+</dl>
+{% endblock %}
+{% block script %}
+const dapp = createDapp(ABIS.TransferMoney);
+
+async function showTransaction() {
+    const result = await dapp.call("transaction");
+    dapp.show("view-payer", result[0]);
+    dapp.show("view-payee", result[1]);
+    dapp.show("view-amount", result[2]);
+}
+
+dapp.action("transfer", async () => {
+    const payer = dapp.addressFrom("payer", "payer");
+    const payee = dapp.addressFrom("payee", "payee");
+    const amount = dapp.amountFrom("amount");
+    await dapp.send("transfer", payer, payee, amount);
+    await showTransaction();
+    dapp.setStatus("Transfer recorded on chain.");
+});
+
+dapp.action("view", async () => {
+    await showTransaction();
+    dapp.setStatus("Showing the latest recorded transfer.");
+});
+{% endblock %}

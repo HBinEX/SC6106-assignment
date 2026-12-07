@@ -1,0 +1,36 @@
+{% extends "contract.html" %}
+{% block title %}Invoice Tracker{% endblock %}
+{% block controls %}
+<button type="button" id="pay">Pay Invoice</button>
+<button type="button" id="reset">Reset Invoice</button>
+<button type="button" id="view" class="secondary">View Invoice</button>
+<dl>
+    <dt>Invoice amount</dt><dd id="view-amount">—</dd>
+    <dt>Payment status</dt><dd id="view-status">—</dd>
+</dl>
+{% endblock %}
+{% block script %}
+const dapp = createDapp(ABIS.InvoiceTracker);
+
+async function showInvoice() {
+    dapp.show("view-amount", await dapp.call("invoiceAmount"));
+    dapp.show("view-status", (await dapp.call("isPaid")) ? "Paid" : "Unpaid");
+}
+
+dapp.action("pay", async () => {
+    await dapp.send("payInvoice");
+    await showInvoice();
+    dapp.setStatus("Invoice marked as paid.");
+});
+
+dapp.action("reset", async () => {
+    await dapp.send("resetInvoice");
+    await showInvoice();
+    dapp.setStatus("Invoice marked as unpaid.");
+});
+
+dapp.action("view", async () => {
+    await showInvoice();
+    dapp.setStatus("Invoice loaded.");
+});
+{% endblock %}

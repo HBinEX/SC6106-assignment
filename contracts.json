@@ -1,0 +1,9 @@
+{
+  "chain_id": 11155111,
+  "contracts": {
+    "TransferMoney": "0xc8c412e2681ba35b1ef504bdd42323f471b5ea78",
+    "StoreMoney": "0xCC8FcF3c8762783ebd7eDDec17803CA647809a94",
+    "InvoiceTracker": "0x2cdff40a979c5faaafbf2c71396b7a30fe4fd4b9",
+    "SimpleVote": ""
+  }
+}

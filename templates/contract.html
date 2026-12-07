@@ -1,0 +1,16 @@
+{# Layout shared by the four contract pages. #}
+{% extends "base.html" %}
+{% block body %}
+<main class="container" id="dapp" data-contract-address="{{ contract_address }}" data-chain-id="{{ chain_id }}">
+    <h2>{{ self.title() }}</h2>
+    {% block controls %}{% endblock %}
+    <p id="status" role="status"></p>
+    <a class="button secondary" href="{{ url_for('main') }}">Main</a>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/web3@1.10.4/dist/web3.min.js"></script>
+<script src="{{ url_for('static', filename='abis.js') }}"></script>
+<script src="{{ url_for('static', filename='dapp.js') }}"></script>
+<script>
+{% block script %}{% endblock %}
+</script>
+{% endblock %}

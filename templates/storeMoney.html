@@ -1,0 +1,36 @@
+{% extends "contract.html" %}
+{% block title %}Store Money{% endblock %}
+{% block controls %}
+<label for="depositor">Depositor address</label>
+<input type="text" id="depositor" placeholder="0x…">
+<label for="amount">Amount</label>
+<input type="text" id="amount" inputmode="numeric" placeholder="100">
+<button type="button" id="store">Store</button>
+<button type="button" id="view" class="secondary">View Last Transaction</button>
+<dl>
+    <dt>Depositor</dt><dd id="view-depositor">—</dd>
+    <dt>Amount</dt><dd id="view-amount">—</dd>
+</dl>
+{% endblock %}
+{% block script %}
+const dapp = createDapp(ABIS.StoreMoney);
+
+async function showTransaction() {
+    const result = await dapp.call("transaction");
+    dapp.show("view-depositor", result[0]);
+    dapp.show("view-amount", result[1]);
+}
+
+dapp.action("store", async () => {
+    const depositor = dapp.addressFrom("depositor", "depositor");
+    const amount = dapp.amountFrom("amount");
+    await dapp.send("store", depositor, amount);
+    await showTransaction();
+    dapp.setStatus("Deposit recorded on chain.");
+});
+
+dapp.action("view", async () => {
+    await showTransaction();
+    dapp.setStatus("Showing the latest recorded deposit.");
+});
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block body %}
+<main class="container">
+    <h2>Welcome to the blockchain application</h2>
+    <form action="{{ url_for('main') }}" method="post">
+        <label for="name">Please enter your name</label>
+        <input type="text" id="name" name="q" required autofocus>
+        <button type="submit">Enter</button>
+    </form>
+</main>
+{% endblock %}

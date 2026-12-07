@@ -1,0 +1,38 @@
+{% extends "contract.html" %}
+{% block title %}Simple Vote{% endblock %}
+{% block controls %}
+<button type="button" id="vote-yes">Vote Yes</button>
+<button type="button" id="vote-no">Vote No</button>
+<button type="button" id="view" class="secondary">View Results</button>
+<dl>
+    <dt>Yes votes</dt><dd id="yes-count">—</dd>
+    <dt>No votes</dt><dd id="no-count">—</dd>
+</dl>
+{% endblock %}
+{% block script %}
+const dapp = createDapp(ABIS.SimpleVote);
+
+async function showResults() {
+    // The course's vote.sol returns (no, yes), in that order.
+    const result = await dapp.call("result");
+    dapp.show("no-count", result[0]);
+    dapp.show("yes-count", result[1]);
+}
+
+dapp.action("vote-yes", async () => {
+    await dapp.send("voteYes");
+    await showResults();
+    dapp.setStatus("Yes vote confirmed.");
+});
+
+dapp.action("vote-no", async () => {
+    await dapp.send("voteNo");
+    await showResults();
+    dapp.setStatus("No vote confirmed.");
+});
+
+dapp.action("view", async () => {
+    await showResults();
+    dapp.setStatus("Vote totals updated.");
+});
+{% endblock %}
